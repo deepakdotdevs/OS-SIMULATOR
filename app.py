@@ -29,7 +29,6 @@ from dashboard.components.theme import (
 )
 
 # Import View Modules
-from dashboard.design_view import render_design_view
 from dashboard.cpu_view import render_cpu_view
 from dashboard.memory_view import render_memory_view
 from dashboard.paging_view import render_paging_view
@@ -38,8 +37,6 @@ from dashboard.deadlock_view import render_deadlock_view
 from dashboard.system_view import render_system_view
 from dashboard.analysis_view import render_analysis_view
 from dashboard.reliability_view import render_reliability_view
-from dashboard.report_view import render_report_view
-from dashboard.history_view import render_history_view
 
 # Configure Streamlit page
 st.set_page_config(
@@ -62,9 +59,6 @@ NAV_ITEMS = [
     "📡 Host Telemetry (Bash)",
     "📊 Benchmark Studio",
     "🛡️ Reliability & Test Suite",
-    "🏗️ Architecture & Specs",
-    "📘 Documentation & Traces",
-    "🗄️ Historical Database",
 ]
 
 
@@ -133,8 +127,8 @@ def render_overview() -> None:
         stats=[
             ("Core Modules", "5"),
             ("Algorithms", "27"),
-            ("Pytest Suite", "72 Pass"),
-            ("Coverage", "88.4%"),
+            ("Pytest Suite", "75 Pass"),
+            ("Coverage", "88.6%"),
         ],
     )
 
@@ -226,8 +220,8 @@ def render_overview() -> None:
                 )
 
     render_section_header(
-        "Analytics, Verification & Documentation",
-        "Automated benchmark suites, sandboxed stress tests, audit logs, and persistence export.",
+        "Analytics & Verification",
+        "Automated multi-algorithm benchmark studio, adversarial stress sandbox, and live audit logs.",
         badge="STUDIO TOOLS",
         accent="#06B6D4",
     )
@@ -237,31 +231,23 @@ def render_overview() -> None:
         st.markdown(
             '<div class="kp-card">'
             '<div class="kp-card-accent" style="background:linear-gradient(90deg,#4F46E5,#06B6D4);"></div>'
-            '<div style="font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:1rem;color:#0F172A;margin-bottom:6px;">📊 Comparative Benchmark & Persistence</div>'
-            '<p style="font-size:0.84rem;color:#475569;margin:0;">Run standardized workloads across CPU, Disk, and Paging engines simultaneously, inspect technical trade-offs, and export historical SQLite logs to CSV or JSON.</p>'
+            '<div style="font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:1rem;color:#0F172A;margin-bottom:6px;">📊 Comparative Benchmark Studio</div>'
+            '<p style="font-size:0.84rem;color:#475569;margin:0;">Run standardized workloads across CPU, Disk, and Paging engines simultaneously, inspect technical trade-offs, and export benchmark CSVs.</p>'
             '</div>',
             unsafe_allow_html=True,
         )
-        b1, b2 = st.columns(2)
-        with b1:
-            st.button("Open Benchmark Studio", key="ql_bench", use_container_width=True, on_click=_navigate_to, args=("📊 Benchmark Studio",))
-        with b2:
-            st.button("Open Historical DB", key="ql_hist", use_container_width=True, on_click=_navigate_to, args=("🗄️ Historical Database",))
+        st.button("Open Benchmark Studio", key="ql_bench", use_container_width=True, on_click=_navigate_to, args=("📊 Benchmark Studio",))
 
     with c_right:
         st.markdown(
             '<div class="kp-card">'
             '<div class="kp-card-accent" style="background:linear-gradient(90deg,#10B981,#0EA5E9);"></div>'
-            '<div style="font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:1rem;color:#0F172A;margin-bottom:6px;">🛡️ Subprocess Security, Pytest & Reports</div>'
-            '<p style="font-size:0.84rem;color:#475569;margin:0;">Execute all 72 automated pytest cases in-app, trigger adversarial boundary sandboxes, review live audit trails, and download the compiled PDF engineering report.</p>'
+            '<div style="font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:1rem;color:#0F172A;margin-bottom:6px;">🛡️ Subprocess Security, Pytest & Audit Logs</div>'
+            '<p style="font-size:0.84rem;color:#475569;margin:0;">Execute all 75 automated pytest cases in-app, trigger adversarial boundary sandboxes, and review live activity audit trails.</p>'
             '</div>',
             unsafe_allow_html=True,
         )
-        b3, b4 = st.columns(2)
-        with b3:
-            st.button("Open Test Suite", key="ql_rel", use_container_width=True, on_click=_navigate_to, args=("🛡️ Reliability & Test Suite",))
-        with b4:
-            st.button("View Docs & PDF", key="ql_doc", use_container_width=True, on_click=_navigate_to, args=("📘 Documentation & Traces",))
+        st.button("Open Test Suite", key="ql_rel", use_container_width=True, on_click=_navigate_to, args=("🛡️ Reliability & Test Suite",))
 
 
 def main():
@@ -285,12 +271,6 @@ def main():
         render_analysis_view()
     elif selected_page == "🛡️ Reliability & Test Suite":
         render_reliability_view()
-    elif selected_page == "🏗️ Architecture & Specs":
-        render_design_view()
-    elif selected_page == "📘 Documentation & Traces":
-        render_report_view()
-    elif selected_page == "🗄️ Historical Database":
-        render_history_view()
 
 
 if __name__ == "__main__":

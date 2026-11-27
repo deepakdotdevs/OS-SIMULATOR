@@ -217,7 +217,7 @@ def build_pdf():
         [
             Paragraph("<b>Repository:</b> github.com/deepakdotdevs/OS-SIMULATOR", td_style),
             Paragraph("<b>Test Suite:</b> 75 Pytest Cases (88.64% Cov)", td_style),
-            Paragraph("<b>UI System:</b> 12 Pages · Animated Theme", td_style),
+            Paragraph("<b>UI System:</b> 9 Pages · Animated Theme", td_style),
         ],
     ]
     meta_table = Table(meta_data, colWidths=[178, 178, 155])
@@ -239,7 +239,7 @@ def build_pdf():
     story.append(
         Paragraph(
             "Modern operating systems coordinate competing CPU tasks, contiguous physical memory pools, virtual memory page tables, disk seek arms, and concurrent resource locks. "
-            "<b>KernelPulse (OS-SIM)</b> unifies all five core OS resource-management domains with real-time Linux/host telemetry inside a modern 12-page Streamlit &amp; Plotly engineering console. "
+            "<b>KernelPulse (OS-SIM)</b> unifies all five core OS resource-management domains with real-time Linux/host telemetry inside a modern 9-page Streamlit &amp; Plotly engineering console. "
             "Every simulation engine is backed by strongly-typed Python models, deterministic JSON benchmark traces, SQLite persistence, sandboxed POSIX Bash subprocess integration (with automatic cross-platform <code>psutil</code> fallback), and a 75-test automated verification suite.",
             body_style,
         )
@@ -252,7 +252,7 @@ def build_pdf():
         [Paragraph("Phase 2", td_bold), Paragraph("Core OS Modules &amp; Bash", td_style), Paragraph("5 OS simulation engines (27 algorithms/strategies) + 5 non-destructive Bash telemetry scripts.", td_style), Paragraph("20 / 20", td_bold)],
         [Paragraph("Phase 3", td_bold), Paragraph("Analysis &amp; Benchmarks", td_style), Paragraph("Standardized JSON workloads, comparative leaderboards, Plotly charts, trade-off analysis.", td_style), Paragraph("20 / 20", td_bold)],
         [Paragraph("Phase 4", td_bold), Paragraph("Testing &amp; Reliability", td_style), Paragraph("75 automated pytest cases (88.64% coverage), adversarial stress sandbox, audit logger.", td_style), Paragraph("20 / 20", td_bold)],
-        [Paragraph("Phase 5", td_bold), Paragraph("Documentation &amp; Launch UI", td_style), Paragraph("KernelPulse 12-page animated UI, Docker/CI setup, sample inputs, traces, and PDF report.", td_style), Paragraph("20 / 20", td_bold)],
+        [Paragraph("Phase 5", td_bold), Paragraph("Documentation &amp; Launch UI", td_style), Paragraph("KernelPulse 9-page animated UI, Docker/CI setup, sample inputs, traces, and PDF report.", td_style), Paragraph("20 / 20", td_bold)],
     ]
     t_rubric = Table(rubric_rows, colWidths=[48, 120, 290, 53])
     t_rubric.setStyle(
@@ -273,14 +273,14 @@ def build_pdf():
     story.append(Paragraph("3. High-Level Architectural Pipeline", h1_style))
     story.append(
         Paragraph(
-            "The application follows a decoupled three-tier architecture: (1) <b>Presentation Tier</b> (<code>app.py</code>, <code>dashboard/components/theme.py</code>, and 11 view modules) featuring Space Grotesk / Plus Jakarta Sans / JetBrains Mono typography and CSS3 animations; "
+            "The application follows a decoupled three-tier architecture: (1) <b>Presentation Tier</b> (<code>app.py</code>, <code>dashboard/components/theme.py</code>, and 8 view modules) featuring Space Grotesk / Plus Jakarta Sans / JetBrains Mono typography and CSS3 animations; "
             "(2) <b>Simulation &amp; Telemetry Tier</b> (<code>algorithms/</code>, <code>bash/</code>, and <code>core/executor.py</code>); and (3) <b>Persistence &amp; Export Tier</b> (<code>database/db_manager.py</code>, <code>analytics/export.py</code>, and <code>core/logger.py</code>).",
             body_style,
         )
     )
     arch_code = (
         "+-----------------------------------------------------------------------------------------+\n"
-        "|  PRESENTATION TIER: KernelPulse UI (app.py) | Theme System | 12 Views | Plotly Charts   |\n"
+        "|  PRESENTATION TIER: KernelPulse UI (app.py) | Theme System | 9 Views | Plotly Charts    |\n"
         "+-----------------------------------------------------------------------------------------+\n"
         "                         |                                            |\n"
         "                         v                                            v\n"
@@ -317,7 +317,7 @@ def build_pdf():
     story.append(Paragraph("1. Modular Package &amp; Frontend Decomposition", h2_style))
     subsys_data = [
         [Paragraph("Package", th_style), Paragraph("Location", th_style), Paragraph("Inputs / Triggers", th_style), Paragraph("Outputs &amp; Responsibilities", th_style)],
-        [Paragraph("KernelPulse UI", td_bold), Paragraph("<code>app.py</code>, <code>dashboard/</code>", td_style), Paragraph("Sidebar navigation, Quick Launch, forms", td_style), Paragraph("12 themed views, hero banners, Plotly charts", td_style)],
+        [Paragraph("KernelPulse UI", td_bold), Paragraph("<code>app.py</code>, <code>dashboard/</code>", td_style), Paragraph("Sidebar navigation, Quick Launch, forms", td_style), Paragraph("9 themed views, hero banners, Plotly charts", td_style)],
         [Paragraph("CPU Scheduling", td_bold), Paragraph("<code>algorithms/cpu/</code>", td_style), Paragraph("Processes (PID, Arrival, Burst, Priority)", td_style), Paragraph("ScheduleResult, Gantt slices, TAT/WT/RT", td_style)],
         [Paragraph("Memory Allocation", td_bold), Paragraph("<code>algorithms/memory/</code>", td_style), Paragraph("Pool size, alloc/dealloc/compact calls", td_style), Paragraph("MemoryBlock map, hole coalescing, frag %", td_style)],
         [Paragraph("Page Replacement", td_bold), Paragraph("<code>algorithms/paging/</code>", td_style), Paragraph("Page reference string, frame count", td_style), Paragraph("Frame allocation matrix, Belady curve", td_style)],
@@ -343,10 +343,9 @@ def build_pdf():
     story.append(Paragraph("2. Frontend Theme &amp; Interactive Dashboard Views", h2_style))
     story.append(
         Paragraph(
-            "The upgraded KernelPulse frontend uses a unified design system (<code>dashboard/components/theme.py</code>) across all 12 sidebar views: "
+            "The upgraded KernelPulse frontend uses a unified design system (<code>dashboard/components/theme.py</code>) across all 9 sidebar views: "
             "<b>Overview &amp; Quick Launch</b>, <b>CPU Scheduling</b>, <b>Memory Management</b>, <b>Page Replacement</b>, <b>Disk Scheduling</b>, "
-            "<b>Deadlock Management</b>, <b>Host Telemetry (Bash)</b>, <b>Benchmark Studio</b>, <b>Reliability &amp; Test Suite</b>, "
-            "<b>Architecture &amp; Specs</b>, <b>Documentation &amp; Traces</b>, and <b>Historical Database</b>. "
+            "<b>Deadlock Management</b>, <b>Host Telemetry (Bash)</b>, <b>Benchmark Studio</b>, and <b>Reliability &amp; Test Suite</b>. "
             "It incorporates Google Fonts (Space Grotesk, Plus Jakarta Sans, JetBrains Mono), animated gradient hero headers, pill-style tabs, pulsing status beacons, and unified Plotly chart theming.",
             body_style,
         )
@@ -669,7 +668,7 @@ def build_pdf():
     story.append(Paragraph("Phase 4 &amp; 5: Verification, Reliability &amp; Deployment", h1_style))
     story.append(
         Paragraph(
-            "All 14 test modules pass under Python 3.15 and pytest 9.2 with 88.64% total statement coverage (exceeding the 85% CI gate in <code>.coveragerc</code>), and all 12 Streamlit pages pass automated <code>AppTest</code> smoke verification.",
+            "All 14 test modules pass under Python 3.15 and pytest 9.2 with 88.64% total statement coverage (exceeding the 85% CI gate in <code>.coveragerc</code>), and all 9 Streamlit pages pass automated <code>AppTest</code> smoke verification.",
             body_style,
         )
     )
